@@ -128,7 +128,16 @@ hl.config({
     },
 
     motion_blur = {
+      enabled = true,
+    },
+
+    wobble = {
       enabled = false,
+      mesh = 32,
+      stiffness = 1000,
+      damping = 12,
+      mass = 1,
+      intensity = 1,
     },
 
     glow = {
@@ -156,10 +165,10 @@ hl.config({
   },
 
   scrolling = {
-    column_width = 0.9,
+    column_width = 0.85,
     follow_focus = true,
-    follow_min_visible = 1,
-    focus_fit_method = 0,
+    follow_min_visible = 0.1,
+    focus_fit_method = 1,
     direction = "right",
   },
 

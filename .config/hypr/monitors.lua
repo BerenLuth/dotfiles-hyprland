@@ -3,6 +3,8 @@ hl.monitor({
   mode = "preferred",
   scale = 1.67,
   transform = 0,
+  bitdepth = 8,
+  vrr = 1,
 })
 
 hl.monitor({
