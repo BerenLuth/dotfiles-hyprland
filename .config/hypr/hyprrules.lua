@@ -11,12 +11,26 @@ local topRightToolPosition = { "monitor_w-".. toolWidth + screenMarginRight, scr
 -- WORKSPACE RULES --
 ---------------------
 
-hl.workspace_rule({ workspace = "special:magic", on_created_empty = terminal .. " --class=\"magic-terminal\" tmux new-session -A -s magic" })
-hl.workspace_rule({ workspace = "special:music", on_created_empty = "feishin"})
-hl.workspace_rule({ workspace = "special:todo", on_created_empty = "chromium --app=\"https://to-do.live.com/tasks/myday\""})
-hl.workspace_rule({ workspace = "special:ai-chat", on_created_empty = "chromium --app=\"https://claude.ai\""})
-hl.workspace_rule({ workspace = "6", on_created_empty = "Telegram | telegram-desktop" })
-hl.workspace_rule({ workspace = "4", on_created_empty = terminal .. " --class=\"git-terminal\""})
+-- Map of workspace -> command to launch when created empty
+local on_empty_apps = {
+    ["special:magic"] = terminal .. ' --class="magic-terminal" tmux new-session -A -s magic',
+    ["special:music"] = "feishin",
+    ["special:todo"]  = 'chromium --app="https://to-do.live.com/tasks/myday"',
+    ["special:ai-chat"] = "chromium --app=\"https://claude.ai\"",
+    ["6"]               = "Telegram | telegram-desktop",
+    ["4"] = terminal .. " --class=\"git-terminal\""
+}
+
+-- Executes the commands based on the workspace, if empty
+hl.on("workspace.created", function(ws)
+    if not ws.is_empty then return end
+
+    local cmd = on_empty_apps[ws.name]
+    if cmd then
+        hl.exec_cmd(cmd, { workspace = ws.name .. " silent" })
+    end
+end)
+
 
 
 -- SMART GAPS
