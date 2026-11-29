@@ -96,9 +96,6 @@
 		},
 		"modules": ["wireplumber", "custom/microphone"]
 	},
-	"hyprland/mode": {
-		"format": "{}"
-	},
 	"hyprland/window": {
 		"format": "{initialTitle:.25}",
 		"max-length": 25,
@@ -136,10 +133,11 @@
 		"format": "",
 		"format-warning": " {temperatureC}°",
 		"format-critical": "󰈸 {temperatureC}°",
-		"hwmon-path": [
-			"/sys/class/hwmon/hwmon2/temp1_input",
-			"/sys/class/thermal/thermal_zone0/temp"
-		]
+		"hwmon-path-abs": [
+			"/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+			"/sys/devices/platform/coretemp.0/hwmon"
+		],
+		"input-filename": "temp1_input"
 	},
 	"battery": {
 		"bat": "BAT0",
@@ -214,16 +212,6 @@
 		},
 		"on-click-right": "thunderbird --calendar"
 	},
-	"pulseaudio": {
-		"format": "{icon} {volume}%",
-		"format-icons": {
-			"default": ["\uf026", "\uf027", "\uf028"]
-		},
-		"on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
-		"on-click-right": "~/.config/waybar/scripts/audioOutputSwitcher.py",
-		"on-click-middle": "hyprctl dispatch submap  Audio",
-		"format-muted": "\uf00d {volume}%"
-	},
 	"wireplumber": {
 		"format": "{icon} {volume}%",
 		"format-icons": {
@@ -237,13 +225,13 @@
 		"scroll-step": 2
 	},
 	"custom/microphone": {
-		"exec": "~/.config/waybar/scripts/audioSourceStatus.sh",
+		"exec": "~/.config/waybar/scripts/audioSourceStatus.sh --follow",
+		"restart-interval": 5,
 		"return-type": "json",
 		"on-scroll-up": "wpctl set-volume @DEFAULT_SOURCE@ 2%+ --limit 1",
 		"on-scroll-down": "wpctl set-volume @DEFAULT_SOURCE@ 2%- --limit 1",
 		"on-click": "wpctl set-mute @DEFAULT_SOURCE@ toggle",
-		"on-click-right": "~/.config/hypr/scripts/micSwitcher.py",
-		"interval": 1
+		"on-click-right": "~/.config/hypr/scripts/micSwitcher.py"
 	},
 	"tray": {
 		"icon-size": 20,
@@ -295,7 +283,6 @@
 		"escape": true
 	},
 	"custom/hyprsunset": {
-		"tooltip": "Hyprsunset 4000k",
 		"format": "{icon}",
 		"format-icons": {
 			"on": "",
@@ -310,12 +297,11 @@
 		"interval": "once"
 	},
 	"custom/music": {
-		"exec-if": "which playerctl && ~/.config/waybar/scripts/playerctlModule.sh -i",
-		"exec": "~/.config/waybar/scripts/playerctlModule.sh -p",
+		"exec-if": "which playerctl",
+		"exec": "~/.config/waybar/scripts/playerctlModule.sh -f",
 		"return-type": "json",
 		"on-click": "playerctl play-pause",
-		"format": "{text}",
-		"interval": 1
+		"format": "{text}"
 	},
 	"custom/logout": {
 		"tooltip": false,
@@ -342,7 +328,6 @@
 	"power-profiles-daemon": {
 		"format": "{icon}",
 		"tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-		"exec-if": "~/.config/waybar/scripts/shouldShowPowerProfile.sh",
 		"tooltip": true,
 		"format-icons": {
 			"default": "",
@@ -360,23 +345,19 @@
 	"disk": {
 		"interval": 30,
 		"format": " {percentage_free}%",
-		"path": "/"
+		"paths": ["/"]
 	},
 	"custom/nvidia": {
+		"exec-if": "which nvidia-smi",
 		"exec": "nvidia-smi --query-gpu=utilization.gpu,temperature.gpu --format=csv,nounits,noheader | sed 's/\\([0-9]\\+\\), \\([0-9]\\+\\)/󰢮 \\1%  \\2°C/g'",
 		"format": "GPU: {}",
 		"interval": 10,
 		"on-click": "kitty --class=\"kitty-waybar-tool\" watch -n 5 nvidia-smi"
 	},
-	"user": {
-		"format": "{user}",
-		"interval": 60,
-		"width": 30,
-		"icon": true
-	},
 	"custom/micInUse": {
-		"exec-if": "~/.config/waybar/scripts/micInUse.sh",
-		"exec": "~/.config/waybar/scripts/audioSourceStatus.sh",
+		"exec-if": "which pactl",
+		"exec": "~/.config/waybar/scripts/audioSourceStatus.sh --follow --in-use",
+		"restart-interval": 5,
 		"return-type": "json",
 		"format": "{icon}",
 		"format-icons": {
@@ -386,8 +367,7 @@
 		"on-scroll-up": "wpctl set-volume @DEFAULT_SOURCE@ 2%+ --limit 1",
 		"on-scroll-down": "wpctl set-volume @DEFAULT_SOURCE@ 2%- --limit 1",
 		"on-click": "wpctl set-mute @DEFAULT_SOURCE@ toggle",
-		"on-click-right": "~/.config/hypr/scripts/micSwitcher.py",
-		"interval": 1
+		"on-click-right": "~/.config/hypr/scripts/micSwitcher.py"
 	},
 	"privacy": {
 		"icon-size": 16

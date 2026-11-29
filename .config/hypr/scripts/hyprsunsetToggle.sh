@@ -17,9 +17,9 @@ if [ "$1" == "--get" ] || [ "$1" == "-g" ]
 then
     if hyprsunset_is_on
     then
-        echo "{\"text\":\"\",\"tooltip\":\"Click to turn hypersunset off\",\"class\":\"on\",\"alt\":\"on\"}"
+        echo "{\"text\":\"\",\"tooltip\":\"Click to turn hyprsunset off\",\"class\":\"on\",\"alt\":\"on\"}"
     else
-        echo "{\"text\":\"\",\"tooltip\":\"Click to turn hypersunset on\",\"class\":\"off\",\"alt\":\"off\"}"
+        echo "{\"text\":\"\",\"tooltip\":\"Click to turn hyprsunset on\",\"class\":\"off\",\"alt\":\"off\"}"
     fi
     exit 0
 fi

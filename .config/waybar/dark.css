@@ -1,7 +1,7 @@
 * {
   all: unset;
   border: none;
-  border-radius: 4;
+  border-radius: 4px;
   font-family:
     MesloLGS NF,
     monospace;
@@ -141,41 +141,29 @@ window#waybar.solo {
   min-width: 26px;
 }
 
-#mode {
-  color: #64727d;
-  border-bottom: 3px solid #ffffff;
-}
-
 #window,
 #submap,
-#user,
 #workspaces,
 #clock,
 #battery,
 #hw,
 #backlight,
 #network,
-#pulseaudio,
 #wireplumber,
 #custom-microphone,
-#custom-weather,
 #tray,
-#mode,
 #idle_inhibitor,
 #custom-notification,
 #custom-logout,
-#custom-logo,
 #custom-hyprsunset,
 #custom-nvidia,
 #custom-tray,
-#sway-scratchpad,
 #bluetooth,
 #power-profiles-daemon,
 #custom-micInUse,
 #privacy,
 #temperature,
-#custom-music,
-#mpd {
+#custom-music {
   padding: 0 10px;
   margin: 4px 2px;
   color: #f8f8f2;
@@ -276,11 +264,6 @@ label:focus {
   background-color: #282a36;
 }
 
-#user {
-  color: #ffa125;
-  background-color: #282a36;
-}
-
 #memory {
   color: #f1fa8c;
   background-color: #282a36;
@@ -323,14 +306,12 @@ label:focus {
 }
 
 #wireplumber,
-#pulseaudio,
 #custom-microphone {
   color: #93eaf9;
   background-color: #282a36;
 }
 
 #wireplumber.muted,
-#pulseaudio.muted,
 #custom-microphone.muted {
   color: #41696f;
   background-color: #282a36;
@@ -344,14 +325,6 @@ label:focus {
 #custom-micInUse.muted {
   background-color: #ff5555;
   color: #f8f8f8;
-}
-
-#custom-media.custom-spotify {
-  color: #66cc99;
-}
-
-#custom-media.custom-vlc {
-  color: #ffa000;
 }
 
 #custom-nvidia {
@@ -424,60 +397,8 @@ label:focus {
   color: #f8f8f2;
 }
 
-#mpd {
-  color: #66cc99;
-  background-color: #2a5c45;
-}
-
-#mpd.disconnected {
-  color: #f53c3c;
-}
-
-#mpd.stopped {
-  color: #90b1b1;
-}
-
-#mpd.paused {
-  color: #51a37a;
-}
-
-#language {
-  color: #f8f8f2;
-  background-color: #282a36;
-  padding: 0 5px;
-  margin: 6px 3px;
-  min-width: 16px;
-}
-
-#keyboard-state {
-  color: #97e1ad;
-  background-color: #000000;
-  padding: 0 0px;
-  margin: 0 5px;
-  min-width: 16px;
-}
-
-#keyboard-state > label {
-  padding: 0 5px;
-}
-
-#keyboard-state > label.locked {
-  background: rgba(0, 0, 0, 0.2);
-}
-
-#custom-weather {
-  color: #8be9fd;
-  background-color: #282a36;
-  margin-right: 5;
-}
-
 #disk {
   color: #b6fa8c;
-  background-color: #282a36;
-}
-
-#sway-scratchpad {
-  color: #50fa7b;
   background-color: #282a36;
 }
 
@@ -500,16 +421,6 @@ label:focus {
 #custom-logout {
   background-color: #272727;
   color: white;
-}
-
-#custom-logo {
-  color: #ffd21c;
-  transition: color 0.25s;
-  background-color: #282a36;
-}
-
-#custom-logo:hover {
-  color: #75ff3f;
 }
 
 #power-profiles-daemon.power-saver {

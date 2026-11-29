@@ -1,7 +1,7 @@
 {
 	"layer": "top",
 	"position": "right",
-	"width": 30,
+	"width": 46,
 	"spacing": 2,
 	"margin": 0,
 	"margin-left": 0,
@@ -78,9 +78,7 @@
 		"drawer": {
 			"transition-duration": 500,
 			"children-class": "not-power",
-			"transition-left-to-right": false,
-
-	    "justify": "center",
+			"transition-left-to-right": false
 		},
 		"modules": [
 			"custom/logout",
@@ -98,9 +96,6 @@
 			"transition-left-to-right": false
 		},
 		"modules": ["wireplumber", "custom/microphone"]
-	},
-	"hyprland/mode": {
-		"format": "{}"
 	},
 	"hyprland/window": {
 		"rotate": 270,
@@ -142,10 +137,11 @@
 		"format": "",
 		"format-warning": "\n{temperatureC}°",
 		"format-critical": "󰈸\n{temperatureC}°",
-		"hwmon-path": [
-			"/sys/class/hwmon/hwmon2/temp1_input",
-			"/sys/class/thermal/thermal_zone0/temp"
+		"hwmon-path-abs": [
+			"/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+			"/sys/devices/platform/coretemp.0/hwmon"
 		],
+		"input-filename": "temp1_input",
 		"justify": "center",
 	},
 	"battery": {
@@ -222,16 +218,6 @@
 		},
 		"on-click-right": "thunderbird --calendar"
 	},
-	"pulseaudio": {
-		"format": "{icon} {volume}%",
-		"format-icons": {
-			"default": ["\uf026", "\uf027", "\uf028"]
-		},
-		"on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
-		"on-click-right": "~/.config/waybar/scripts/audioOutputSwitcher.py",
-		"on-click-middle": "hyprctl dispatch submap  Audio",
-		"format-muted": "\uf00d {volume}%"
-	},
 	"wireplumber": {
 		"format": "{icon}\n{volume}%",
 		"format-icons": {
@@ -246,13 +232,13 @@
 	  "justify": "center",
 	},
 	"custom/microphone": {
-		"exec": "~/.config/waybar/scripts/audioSourceStatus.sh",
+		"exec": "~/.config/waybar/scripts/audioSourceStatus.sh --follow",
+		"restart-interval": 5,
 		"return-type": "json",
 		"on-scroll-up": "wpctl set-volume @DEFAULT_SOURCE@ 2%+ --limit 1",
 		"on-scroll-down": "wpctl set-volume @DEFAULT_SOURCE@ 2%- --limit 1",
 		"on-click": "wpctl set-mute @DEFAULT_SOURCE@ toggle",
 		"on-click-right": "~/.config/hypr/scripts/micSwitcher.py",
-		"interval": 1,
 		"justify": "center",
 	},
 	"tray": {
@@ -262,6 +248,7 @@
 	"hyprland/workspaces": {
 		"format": "{icon}",
 		"orientation": "vertical",
+		"smooth-scrolling-threshold": 5,
 		"on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
 		"on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
 		"active-only": false,
@@ -286,26 +273,26 @@
 	},
 	"custom/notification": {
 		"tooltip": false,
-		"format": "{} {icon}",
+		"format": "{icon}{text}",
+		"justify": "center",
 		"format-icons": {
-			"notification": "",
+			"notification": "",
 			"none": "",
-			"dnd-notification": "",
+			"dnd-notification": "",
 			"dnd-none": "",
-			"inhibited-notification": "<span foreground='red'><sup></sup></span>",
+			"inhibited-notification": "<span foreground='red'><sup></sup></span>",
 			"inhibited-none": "",
-			"dnd-inhibited-notification": "<span foreground='white'><sup></sup></span>",
+			"dnd-inhibited-notification": "<span foreground='white'><sup></sup></span>",
 			"dnd-inhibited-none": ""
 		},
 		"return-type": "json",
 		"exec-if": "which swaync-client",
-		"exec": "swaync-client -swb",
+		"exec": "~/.config/waybar/scripts/notificationStatus.sh",
 		"on-click": "swaync-client -t -sw",
 		"on-click-right": "swaync-client -d -sw",
 		"escape": true,
 	},
 	"custom/hyprsunset": {
-		"tooltip": "Hyprsunset 4000k",
 		"format": "{icon}",
 		"format-icons": {
 			"on": "",
@@ -322,12 +309,11 @@
 	},
 	"custom/music": {
 		"rotate": 270,
-		"exec-if": "which playerctl && ~/.config/waybar/scripts/playerctlModule.sh -i",
-		"exec": "~/.config/waybar/scripts/playerctlModule.sh -p",
+		"exec-if": "which playerctl",
+		"exec": "~/.config/waybar/scripts/playerctlModule.sh -f",
 		"return-type": "json",
 		"on-click": "playerctl play-pause",
 		"format": "{text}",
-		"interval": 1,
 		"max-length": 20
 	},
 	"custom/logout": {
@@ -342,11 +328,11 @@
 		"expand": true,
 	},
 	"custom/top": {
-		"rotate": 270,
-		"tooltip": false,
+		"tooltip": true,
+		"tooltip-format": "Open top",
 		"format": "{icon}",
 		"format-icons": {
-			"default": "󰅀"
+			"default": "󰨇"
 		},
 		"on-click": "kitty --class=\"kitty-waybar-tool\" gotop --nvidia"
 	},
@@ -360,7 +346,6 @@
 	"power-profiles-daemon": {
 		"format": "{icon}",
 		"tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-		"exec-if": "~/.config/waybar/scripts/shouldShowPowerProfile.sh",
 		"tooltip": true,
 		"format-icons": {
 			"default": "",
@@ -379,25 +364,21 @@
 	"disk": {
 		"interval": 30,
 		"format": "\n{percentage_free}%",
-		"path": "/",
+		"paths": ["/"],
 	  "justify": "center",
 	},
 	"custom/nvidia": {
 		"rotate": 270,
+		"exec-if": "which nvidia-smi",
 		"exec": "nvidia-smi --query-gpu=utilization.gpu,temperature.gpu --format=csv,nounits,noheader | sed 's/\\([0-9]\\+\\), \\([0-9]\\+\\)/󰢮 \\1%  \\2°C/g'",
 		"format": "GPU: {}",
 		"interval": 10,
 		"on-click": "kitty --class=\"kitty-waybar-tool\" watch -n 5 nvidia-smi"
 	},
-	"user": {
-		"format": "{user}",
-		"interval": 60,
-		"width": 30,
-		"icon": true
-	},
 	"custom/micInUse": {
-		"exec-if": "~/.config/waybar/scripts/micInUse.sh",
-		"exec": "~/.config/waybar/scripts/audioSourceStatus.sh",
+		"exec-if": "which pactl",
+		"exec": "~/.config/waybar/scripts/audioSourceStatus.sh --follow --in-use",
+		"restart-interval": 5,
 		"return-type": "json",
 		"format": "{icon}",
 		"format-icons": {
@@ -407,8 +388,7 @@
 		"on-scroll-up": "wpctl set-volume @DEFAULT_SOURCE@ 2%+ --limit 1",
 		"on-scroll-down": "wpctl set-volume @DEFAULT_SOURCE@ 2%- --limit 1",
 		"on-click": "wpctl set-mute @DEFAULT_SOURCE@ toggle",
-		"on-click-right": "~/.config/hypr/scripts/micSwitcher.py",
-		"interval": 1
+		"on-click-right": "~/.config/hypr/scripts/micSwitcher.py"
 	},
 	"privacy": {
 		"icon-size": 16

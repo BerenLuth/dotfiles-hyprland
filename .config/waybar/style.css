@@ -18,34 +18,27 @@ window#waybar {
  * vertical padding, now that modules stack top-to-bottom. */
 #window,
 #submap,
-#user,
 #workspaces,
 #clock,
 #battery,
 #hw,
 #backlight,
 #network,
-#pulseaudio,
 #wireplumber,
 #custom-microphone,
-#custom-weather,
 #tray,
-#mode,
 #idle_inhibitor,
 #custom-notification,
 #custom-logout,
-#custom-logo,
 #custom-hyprsunset,
 #custom-nvidia,
 #custom-tray,
-#sway-scratchpad,
 #bluetooth,
 #power-profiles-daemon,
 #custom-micInUse,
 #privacy,
 #temperature,
-#custom-music,
-#mpd {
+#custom-music {
   padding: 6px 0px;
   margin: 2px 6px;
 }
@@ -57,12 +50,19 @@ window#waybar {
   padding: 0px 0;
 }
 
+/* Space out the stats in the hw drawer. Only drawer items get it, so the
+ * collapsed module (cpu alone) keeps the same height as the others. */
+#hw #disk,
+#hw #memory {
+  margin-bottom: 6px;
+}
+
 #window {
   padding: 12px 0;
 }
 
 #workspaces {
-  padding: 4px 0 0 6px;
+  padding: 4px 0 0 0;
 }
 
 #workspaces button {
@@ -79,17 +79,16 @@ window#waybar {
     min-width 0.25s;
 }
 
-
-/* If workspaces is the topmost module, omit top margin */
+/* If workspaces is the topmost module, omit top margin. Keep the 6px side
+ * margins: dark.css zeroes margin-left here for the horizontal bar, which
+ * would shift workspaces against the edge whenever privacy/micInUse are hidden. */
 .modules-left > widget:first-child > #workspaces {
-  margin-left: 0;
-  margin-top: 0;
+  margin: 0 6px 2px 6px;
 }
 
 /* If workspaces is the bottommost module, omit bottom margin */
 .modules-right > widget:last-child > #workspaces {
-  margin-right: 0;
-  margin-bottom: 0;
+  margin: 2px 6px 0 6px;
 }
 
 #network {
@@ -119,9 +118,18 @@ window#waybar {
   margin-bottom: 4px;
 }
 
-
-#custom-logout label,#custom-notification label, #custom-hyprsunset label, #custom-micInUse label, #custom-microphone label {
-  min-width: 36px; /* Same as bar width */
+/* Since waybar 0.16 a non-rotated custom module's label sits inside a
+ * horizontal box, so it only gets its natural width and hugs the left edge.
+ * Give these labels the bar's inner width (bar width 46 - 2*6px margins)
+ * so they line up with the other modules. Rotated custom modules don't need
+ * this because their box is vertical and stretches the label. */
+#custom-logout,
+#custom-notification,
+#custom-hyprsunset,
+#custom-micInUse,
+#custom-microphone,
+#custom-top {
+  min-width: 34px;
 }
 
 .red-tooltip {
