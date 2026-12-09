@@ -6,12 +6,12 @@
  */
 
 /* Colors - Gruvbox Material Theme */
-@define-color background 	    #282828DD;
+@define-color background 	    #282828FF;
 @define-color background-alt 	    #3c3836;
 @define-color background-alt-darker #32302f;
 @define-color accent-normal    	    #b8bb26;
 @define-color accent-error     	    #fb4934;
-@define-color bordercolor           #fabd2f;
+@define-color bordercolor           #fabd2f55;
 @define-color fontcolor 	    #ebdbb2;
 @define-color fontaltcolor 	    #1d2021;
 

@@ -179,6 +179,12 @@ hl.config({
     focus_on_activate = true,
   },
 
+  render = {
+    -- Don't switch the monitor to HDR when a fullscreen app (e.g. Chromium) requests it:
+    -- eDP-1 runs at 8 bit sRGB, so the switch fails and causes flashing / washed out colors
+    cm_auto_hdr = 0,
+  },
+
   input = {
     kb_layout = "it",
     kb_options = "caps:escape_shifted_capslock",
@@ -217,11 +223,14 @@ hl.curve("myBezierOvershoot", {
     points = {{0.16, 1}, {0.3, 1.05}}
 })
 
+hl.curve( "mySpring", { type = "spring", mass = 1, stiffness =400, damping = 30 } )
+
 hl.animation({
     leaf = "windows",
     enabled = true,
     speed = 3,
-    bezier = "myBezier",
+    -- bezier = "myBezier",
+    spring = "mySpring",
     style = "slide"
 })
 
@@ -233,19 +242,19 @@ hl.animation({
     style = "slide 80%"
 })
 
-hl.animation({
-    leaf = "border",
-    enabled = true,
-    speed = 5,
-    bezier = "default"
-})
+-- hl.animation({
+--     leaf = "border",
+--     enabled = true,
+--     speed = 5,
+--     bezier = "default"
+-- })
 
-hl.animation({
-    leaf = "borderangle",
-    enabled = true,
-    speed = 3,
-    bezier = "default"
-})
+-- hl.animation({
+--     leaf = "borderangle",
+--     enabled = true,
+--     speed = 3,
+--     bezier = "default"
+-- })
 
 hl.animation({
     leaf = "fade",
@@ -257,8 +266,9 @@ hl.animation({
 hl.animation({
     leaf = "workspaces",
     enabled = true,
-    speed = 3,
-    bezier = "myBezierOvershoot",
+    speed = 2,
+    -- bezier = "myBezierOvershoot",
+    spring = "mySpring",
     style = "slidevert"
 })
 
@@ -269,6 +279,10 @@ hl.animation({
     bezier = "myBezier",
     style = "slidevert"
 })
+
+hl.animation({ leaf = "border", enabled = true, speed = 10, spring = "mySpring"})
+hl.animation({ leaf = "borderangle", enabled = true, speed = 10, spring = "mySpring", style = "loop"})
+hl.animation({ leaf = "monitorAdded", enabled = true, speed = 10, spring = "mySpring"})
 
 
 

@@ -313,6 +313,7 @@
 		"exec": "~/.config/waybar/scripts/playerctlModule.sh -f",
 		"return-type": "json",
 		"on-click": "playerctl play-pause",
+		"on-click-right": "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"music\")'",
 		"format": "{text}",
 		"max-length": 20
 	},

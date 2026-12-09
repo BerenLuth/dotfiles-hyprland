@@ -30,6 +30,9 @@ hl.on("hyprland.start", function ()
   -- Disable bluetooth on startup
   hl.exec_cmd("bluetoothctl list | grep -q \"Controller\" && bluetoothctl power off")
 
+  -- Set microphone (default source) volume to 30%
+  hl.exec_cmd("sleep 2 && wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 30%")
+
   -- clipboard manager
   hl.exec_cmd("wl-paste --type text --watch cliphist store # Stores only text data")
   hl.exec_cmd("wl-paste --type image --watch cliphist store # Stores only image data")
