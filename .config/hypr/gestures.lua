@@ -23,6 +23,8 @@ hl.gesture({ fingers = 4, direction = "up", mods = "SUPER", action = "cursorZoom
 
 hl.gesture({ fingers = 4, direction = "down", mods = "SUPER", action = "cursorZoom", zoom_level = -1, mode = "mult" })
 
+hl.gesture({ fingers = 4, direction = "pinch", action = "fullscreen"})
+
 -- 4 fingers horizontal right jumps between the current workspace and the previous one
 hl.gesture({ fingers = 4, direction = "right", action = function()
     hl.dispatch(hl.dsp.focus({ workspace = "previous" }))

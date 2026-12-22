@@ -1,8 +1,11 @@
 
-hl.on("hyprland.start", function ()
+hl.on("hyprland.start", function()
+  hl.exec_cmd("/usr/bin/dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE && systemctl --user stop xdg-desktop-portal-hyprland && systemctl --user restart xdg-desktop-portal")
   hl.exec_cmd("waybar")
   hl.exec_cmd("hypridle")
-  hl.exec_cmd("swaync")
+  hl.exec_cmd("~/.config/hypr/scripts/micPrivacy.sh") -- privacy.lua rules only while the mic is in use
+  hl.exec_cmd("~/.config/hypr/scripts/rofiWindowIcons.py") -- icons for the rofi window tab
+--  hl.exec_cmd("swaync") -- starts with d-bus already
   hl.exec_cmd("hyprsunset")
   hl.exec_cmd("hyprpaper")
   hl.exec_cmd("hyprpm reload")
@@ -45,4 +48,3 @@ hl.on("hyprland.start", function ()
   -- Cursor
   hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 22")
 end)
-

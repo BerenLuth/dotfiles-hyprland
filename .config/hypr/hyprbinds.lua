@@ -21,7 +21,7 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo(), { description = "Toggle windo
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen(), { description = "Toggle window fullscreen" })
 hl.bind("ALT + TAB", hl.dsp.window.cycle_next(), { description = "Cycle to next window" })
 hl.bind(mainMod .. " + SHIFT + G", hl.dsp.group.toggle(), { description = "Toggle group" })
-hl.bind(mainMod .. " + SHIFT + J", hl.dsp.layout("togglesplit"))
+hl.bind(mainMod .. " + SHIFT + J", hl.dsp.layout("togglesplit"), { description = "Toggle split direction" })
 
 -- MOVE FOCUS WITH mainMod + arrow keys
 for i = 1, 4 do
@@ -63,13 +63,13 @@ hl.bind(mainMod .. " + backslash", hl.dsp.focus({ workspace = "previous" }),
 -----------
 
 -- Change workspace (mouse)
-hl.bind("CTRL + ALT + mouse:276", hl.dsp.focus({ workspace = "r-1"}), { description = "Move to the next workspace (mouse side button)" })
-hl.bind("CTRL + ALT + mouse:275", hl.dsp.focus({ workspace = "r+1"}), { description = "Move to the previous workspace (mouse side button)" })
+hl.bind("CTRL + ALT + mouse:276", hl.dsp.focus({ workspace = "r-1"}), { description = "Move to the previous workspace (mouse side button)" })
+hl.bind("CTRL + ALT + mouse:275", hl.dsp.focus({ workspace = "r+1"}), { description = "Move to the next workspace (mouse side button)" })
 
 -- Change workspace (mouse)
-hl.bind(mainMod .. " + mouse:276", hl.dsp.workspace.toggle_special("magic"), { description = "Move to the next workspace (mouse side button)" })
+hl.bind(mainMod .. " + mouse:276", hl.dsp.workspace.toggle_special("magic"), { description = "Open the magic workspace (mouse side button)" })
 hl.bind(mainMod .. " + mouse:275", hl.dsp.workspace.toggle_special("music"),
-    { description = "Move to the previous workspace (mouse side button)" })
+    { description = "Open the music workspace (mouse side button)" })
 
 -- FOR THE MOUSE WHEELS CHECK ./gestures.lua
 
@@ -92,7 +92,7 @@ for i = 1, 4 do
         { description = "Window: Swap the current window with the one to the " .. arrowkey[i] })
 end
 
-hl.bind(mainMod .. " + TAB", hl.dsp.window.swap({ prev = ""}))  -- hl.dsp.window.swap({ with = 'prev' }))
+hl.bind(mainMod .. " + TAB", hl.dsp.window.swap({ prev = ""}), { description = "Swap with the previous window" })  -- hl.dsp.window.swap({ with = 'prev' }))
 
 -- LOCKSCREEN
 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("loginctl lock-session && openrgb -m static -c 220000"), { description = "Lock the screen and set the led strip to red" })
@@ -129,16 +129,16 @@ hl.define_submap("󰏫 Edit", function ()
     local fineResize = 10
 
     -- regular resize
-    hl.bind("right", hl.dsp.window.resize({ x = regularResize, y = 0, relative = true}), { repeating = true })
-    hl.bind("left", hl.dsp.window.resize({ x = -regularResize, y = 0, relative = true}), { repeating = true })
-    hl.bind("up", hl.dsp.window.resize({ x = 0, y = regularResize, relative = true}), { repeating = true })
-    hl.bind("down", hl.dsp.window.resize({ x = 0, y = -regularResize, relative = true}), { repeating = true })
+    hl.bind("right", hl.dsp.window.resize({ x = regularResize, y = 0, relative = true}), { repeating = true, description = "Grow window width" })
+    hl.bind("left", hl.dsp.window.resize({ x = -regularResize, y = 0, relative = true}), { repeating = true, description = "Shrink window width" })
+    hl.bind("up", hl.dsp.window.resize({ x = 0, y = regularResize, relative = true}), { repeating = true, description = "Grow window height" })
+    hl.bind("down", hl.dsp.window.resize({ x = 0, y = -regularResize, relative = true}), { repeating = true, description = "Shrink window height" })
 
     -- shift for fine resize
-    hl.bind("SHIFT + right", hl.dsp.window.resize({ x = fineResize, y = 0, relative = true}), { repeating = true })
-    hl.bind("SHIFT + left", hl.dsp.window.resize({ x = -fineResize, y = 0, relative = true}), { repeating = true })
-    hl.bind("SHIFT + up", hl.dsp.window.resize({ x = 0, y = fineResize, relative = true}), { repeating = true })
-    hl.bind("SHIFT + down", hl.dsp.window.resize({ x = 0, y = -fineResize, relative = true}), { repeating = true })
+    hl.bind("SHIFT + right", hl.dsp.window.resize({ x = fineResize, y = 0, relative = true}), { repeating = true, description = "Grow window width (fine)" })
+    hl.bind("SHIFT + left", hl.dsp.window.resize({ x = -fineResize, y = 0, relative = true}), { repeating = true, description = "Shrink window width (fine)" })
+    hl.bind("SHIFT + up", hl.dsp.window.resize({ x = 0, y = fineResize, relative = true}), { repeating = true, description = "Grow window height (fine)" })
+    hl.bind("SHIFT + down", hl.dsp.window.resize({ x = 0, y = -fineResize, relative = true}), { repeating = true, description = "Shrink window height (fine)" })
 
     -- move windows
     for i = 1, 10 do
@@ -182,8 +182,8 @@ end)
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { description = "Increase audio volume", repeating = true, locked = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%-"), { description = "Decrease audio volume", repeating = true, locked = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { description = "Mute audio", locked = true })
-hl.bind(mainMod .. "+ SHIFT + O", hl.dsp.exec_cmd("~/.config/waybar/scripts/audioOutputSwitcher.py"), { description = "Switch audio output" })
-hl.bind(mainMod .. "+ SHIFT + I", hl.dsp.exec_cmd("~/.config/hypr/scripts/micSwitcher.py"), { description = "Switch audio input" })
+hl.bind(mainMod .. "+ SHIFT + O", hl.dsp.exec_cmd(menu .. " audio-output"), { description = "Switch audio output" })
+hl.bind(mainMod .. "+ SHIFT + I", hl.dsp.exec_cmd(menu .. " audio-input"), { description = "Switch audio input" })
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { description = "Toggle mute microphone" })
 
 -- Brightness
@@ -191,8 +191,8 @@ hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set +10% --min-val
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 10%- --min-value=2"), { description = "Decrease brightness", repeating = true })
 
 -- Keyboard backlight
-hl.bind("SHIFT + XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set +10% --device=platform::kbd_backlight"), { description = "Increase brightness", repeating = true })
-hl.bind("SHIFT + XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 10%- --device=platform::kbd_backlight"), { description = "Decrease brightness", repeating = true })
+hl.bind("SHIFT + XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set +10% --device=platform::kbd_backlight"), { description = "Increase keyboard backlight", repeating = true })
+hl.bind("SHIFT + XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 10%- --device=platform::kbd_backlight"), { description = "Decrease keyboard backlight", repeating = true })
 
 -- Song controls
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { description = "Next song" })
@@ -208,25 +208,26 @@ hl.bind("SHIFT + XF86AudioMute", hl.dsp.exec_cmd("playerctl play-pause"), { desc
 ---------------
 -- BLUETOOTH --
 ---------------
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("kitty --class=\"kitty-waybar-tool\" bluetuith"), { description = "Description" })
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("kitty --class=\"kitty-waybar-tool\" bluetuith"), { description = "Open bluetuith (Bluetooth manager)" })
 
 ------------------------
 -- NOTIFICATION UTILS --
 ------------------------
 hl.bind("CTRL + ALT + B", hl.dsp.exec_cmd("notify-send -e -u critical -r 1 --icon=\"battery\" \"Battery\" \"$(upower -i /org/freedesktop/UPower/devices/battery_BAT0 | awk -F': *' '/percentage/ { print $2 }')\""), { description = "Send a notification with the battery level" })
 hl.bind("CTRL + ALT + T", hl.dsp.exec_cmd("notify-send -e -u critical -r 1 --icon=\"clock\" \"$(date +'%B %d')\" \"$(date +'%A - %H:%M')\""), { description = "Send a notification with the current time" })
+hl.bind("CTRL + ALT + H", hl.dsp.exec_cmd("~/.config/hypr/scripts/showKeybinds.sh"), { description = "Show all keybinds" })
 
 
 ----------------
 -- SCREENSHOT --
 ----------------
-hl.bind("print", hl.dsp.exec_cmd("hyprshot -z -m output -o ~/Pictures/Screenshots/"), { description = "Screenshot of a window" })
-hl.bind("ALT + print", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh output"), { description = "Screenshot of the whole screen" })
+hl.bind("print", hl.dsp.exec_cmd("hyprshot -z -m output -o ~/Pictures/Screenshots/"), { description = "Screenshot of the whole screen" })
+hl.bind("ALT + print", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh output"), { description = "Screenshot of the whole screen and edit it" })
 hl.bind("SHIFT + print", hl.dsp.exec_cmd("hyprshot -z -m region -o ~/Pictures/Screenshots/"), { description = "Screenshot of a region" })
-hl.bind("ALT + SHIFT + print", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh region"), { description = "Screenshot of a region" })
+hl.bind("ALT + SHIFT + print", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh region"), { description = "Screenshot of a region and edit it" })
 
-hl.bind("CTRL + print", hl.dsp.exec_cmd("hyprshot -z -m window -o ~/Pictures/Screenshots/"), { description = "Screenshot of a monitor (choose which one)" })
-hl.bind("CTRL + ALT + print", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh window"), { description = "Screenshot of a monitor (choose which one)" })
+hl.bind("CTRL + print", hl.dsp.exec_cmd("hyprshot -z -m window -o ~/Pictures/Screenshots/"), { description = "Screenshot of a window" })
+hl.bind("CTRL + ALT + print", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh window"), { description = "Screenshot of a window and edit it" })
 
 ----------
 -- APPS --
@@ -248,10 +249,10 @@ hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"), { descriptio
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("swaync-client -d -sw"), { description = "Toggle Do not disturb" })
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("kitty --class=\"kitty-waybar-tool\" nmtui"), { description = "Open nmtui" })
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("wlogout"), { description = "Open wlogout menu" })
-hl.bind(mainMod .. " + Period", hl.dsp.exec_cmd("~/.config/rofi/scripts/emoji-picker"), { description = "Open emoji picker" })
-hl.bind(mainMod .. " + Comma", hl.dsp.exec_cmd("cliphist list | " .. menu .." -dmenu | cliphist decode | wl-copy"), { description = "Description" })
+hl.bind(mainMod .. " + Period", hl.dsp.exec_cmd(menu .. " emoji"), { description = "Open emoji picker" })
+hl.bind(mainMod .. " + Comma", hl.dsp.exec_cmd(menu .. " clipboard"), { description = "Open clipboard history" })
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(changeWorkspace(2)), { description = "Change to workspace 2 (code)" })
-hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exec_cmd(" ~/.config/hypr/scripts/vscode-recent-rofi.sh"), { description = "Open rofi recent projects" })
+hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exec_cmd(menu .. " projects"), { description = "Open rofi recent projects" })
 hl.bind(mainMod .. " + CTRL + B", hl.dsp.exec_cmd("bongocat -c ~/.config/bongocat/bongocat.conf -w -t"), { description = "Toggle bongocat" })
 hl.bind("XF86Calculator", hl.dsp.exec_cmd("gnome-calculator || galculator"), { description = "Open calculator" })
 hl.bind(mainMod .. " + U",
@@ -282,4 +283,4 @@ end)
 -- HANDY
 hl.bind("CTRL + ALT + X", function()
     hl.exec_cmd("pkill -USR2 -x handy")
-end)
+end, { description = "Toggle Handy speech to text" })
