@@ -9,15 +9,17 @@
 
 /*****----- Configuration -----*****/
 configuration {
-	modi:                       "drun,run,filebrowser,ssh,window";
+	modi:                       "drun,window,clipboard,projects,emoji,audio-output,audio-input";
     show-icons:                 true;
-    display-drun:               "󰣇 Apps";
-    display-run:                " Run";
-    display-filebrowser:        " Files";
-    display-window:             " Windows";
-	display-ssh:                " SSH";
+    display-drun:               "󰣇  Apps";
+    display-clipboard:          "  Clipboard";
+    display-emoji:              "  Emoji";
+    display-window:             "  Windows";
+    display-projects:           "  Projects";
+    display-audio-output:       "  Output";
+    display-audio-input:        "  Input";
 	drun-display-format:        "{name}";
-	window-format:              "{w} · {c} · {t}";
+	window-format:              "{t}";
 }
 
 /*****----- Global Properties -----*****/
